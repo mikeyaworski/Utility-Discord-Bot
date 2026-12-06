@@ -7,7 +7,9 @@ WORKDIR /code
 
 RUN apk add --no-cache python3 ffmpeg alpine-sdk autoconf automake g++ libtool
 
-COPY package*.json ./
+RUN npm install -g pnpm@12
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # https://github.com/puppeteer/puppeteer/blob/main/docs/troubleshooting.md#running-on-alpine
 # Puppeteer
@@ -25,8 +27,8 @@ COPY package*.json ./
 # ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
 #     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
-RUN npm ci --quiet
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 
-CMD ["npm", "start"]
+CMD ["pnpm", "start"]

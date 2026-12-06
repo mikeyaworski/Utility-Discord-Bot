@@ -622,8 +622,11 @@ export async function replyWithEmbeds({
         ephemeral,
       });
     } else {
+      // Reply-only options (e.g. ephemeral) do not apply when editing a reply
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { ephemeral: replyEphemeral, flags, ...editArgs } = messageArgs ?? {};
       await interaction.editReply({
-        ...messageArgs,
+        ...editArgs,
         embeds: chunkedEmbeds[i],
       });
     }
@@ -650,9 +653,12 @@ export async function chunkReplies(options: Partial<InteractionReplyOptions> & {
         ...rest,
       });
     } else {
-      await options.interaction.editReply({
+      // Reply-only options (e.g. ephemeral) do not apply when editing a reply
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { content: fullContent, interaction, ephemeral: replyEphemeral, flags, ...editArgs } = options;
+      await interaction.editReply({
         content: chunks[i],
-        ...rest,
+        ...editArgs,
       });
     }
   }
@@ -1142,6 +1148,9 @@ export async function messageChannel({
 
 export async function sendMessage(channel: TextBasedChannel, message: string, options?: Partial<MessageCreateOptions>): Promise<Message<boolean>> {
   const silentTrigger = '@silent';
+  if (!channel.isSendable()) {
+    throw new Error('Cannot send messages in this channel.');
+  }
   const isSilent = message.startsWith(silentTrigger);
   if (isSilent) {
     message = message.replace(new RegExp(`^${silentTrigger}\\s*`), '');
