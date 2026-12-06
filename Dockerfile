@@ -7,7 +7,7 @@ WORKDIR /code
 
 RUN apk add --no-cache python3 ffmpeg alpine-sdk autoconf automake g++ libtool
 
-RUN corepack enable
+RUN npm install -g pnpm@12
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 

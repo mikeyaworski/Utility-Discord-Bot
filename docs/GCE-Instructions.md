@@ -44,7 +44,7 @@ Note: These instructions were written before Docker images were created for this
     ```
 1. 
     ```
-    corepack enable
+    npm install -g pnpm
     pnpm install --frozen-lockfile
     ```
 

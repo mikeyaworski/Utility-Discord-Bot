@@ -140,7 +140,7 @@ As a result, there are 3 different places to insert cookies, depending on which 
 
 1. Install Docker and run `docker-compose up` to run the bot. That's it.
 
-1. You can opt to not use Docker and instead run `pnpm dev` (run `corepack enable` once first if you don't have pnpm). By doing this, Docker will no longer deploy Postgres for you, so you will have errors connecting to a database. To solve this, you can easily use your production database instead by following step 3.
+1. You can opt to not use Docker and instead run `pnpm dev` (install pnpm first with `npm install -g pnpm` if you don't have it). By doing this, Docker will no longer deploy Postgres for you, so you will have errors connecting to a database. To solve this, you can easily use your production database instead by following step 3.
 
 ## Public Docker Images
 

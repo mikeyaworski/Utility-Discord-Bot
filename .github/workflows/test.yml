@@ -12,6 +12,6 @@ jobs:
     - uses: actions/setup-node@v4
       with:
         node-version: 22.23.4
-    - run: corepack enable
+    - run: npm install -g pnpm@12
     - run: pnpm install --frozen-lockfile
     - run: pnpm test
