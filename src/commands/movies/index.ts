@@ -1,8 +1,8 @@
 import type { Command, IntentionalAny, AnyInteraction, CommandOrModalRunMethod } from 'src/types';
 
 import axios from 'axios';
-import { ButtonStyle } from 'discord.js';
-import { SlashCommandBuilder, EmbedBuilder, SlashCommandSubcommandBuilder } from '@discordjs/builders';
+import { ButtonStyle, EmbedBuilder } from 'discord.js';
+import { SlashCommandBuilder, SlashCommandSubcommandBuilder } from '@discordjs/builders';
 import { CreationAttributes, FindOptions, InferAttributes, Op } from 'sequelize';
 
 import { Movie, Movies } from 'src/models/movies';

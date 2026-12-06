@@ -52,9 +52,7 @@ router.get('/:guildId/channels', authMiddleware, guildMiddleware, async (req: Gu
           ? ChannelType.DM
           : c.isTextBased()
             ? ChannelType.TEXT
-            : c.isThread()
-              ? ChannelType.THREAD
-              : ChannelType.OTHER,
+            : ChannelType.OTHER,
       parent: c.parent ? {
         id: c.parent.id,
         name: c.parent.name,

@@ -1,8 +1,8 @@
 import type { AnyInteraction, Command } from 'src/types';
 import type { FindOptions, InferAttributes } from 'sequelize';
 
-import { EmbedBuilder, SlashCommandBuilder } from '@discordjs/builders';
-import { ButtonStyle } from 'discord.js';
+import { SlashCommandBuilder } from '@discordjs/builders';
+import { ButtonStyle, EmbedBuilder } from 'discord.js';
 import { getSubcommand, parseInput, replyWithButtons, replyWithEmbeds } from 'src/discord-utils';
 import { MovieLists, MovieList } from 'src/models/movie-lists';
 import { Movies } from 'src/models/movies';

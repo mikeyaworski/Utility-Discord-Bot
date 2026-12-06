@@ -169,8 +169,8 @@ export async function play({
   };
 
   // Assert guild since this is a guild-only command
-  const guildId = interaction ? interaction.guild!.id : invoker.guildId;
-  const userId = interaction ? interaction.user.id : invoker.userId;
+  const guildId = interaction ? interaction.guild!.id : invoker!.guildId;
+  const userId = interaction ? interaction.user.id : invoker!.userId;
 
   if (favoriteId) {
     const favorite = await getFavorite(favoriteId, guildId);

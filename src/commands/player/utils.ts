@@ -369,11 +369,12 @@ export async function replyWithSessionButtons({
       // This is a channel message
       // Note: We only have this optional chaining since theTS compiler complains that this
       // may be undefined, but we know that it is defined since interaction is undefined.
-      message = await channel?.send({
+      // isSendable() excludes channel types the bot cannot send to (e.g. partial group DMs).
+      message = channel?.isSendable() ? await channel.send({
         embeds,
         components,
         content,
-      });
+      }) : undefined;
     } else if (message) {
       // This is editing a follow-up message (webhook.editMessage is required to do so)
       // This follow-up may or may not be the only ephemeral message in the interaction,

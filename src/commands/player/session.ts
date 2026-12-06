@@ -459,7 +459,7 @@ export default class Session {
       const playerUpdatesChannel = playerSettings?.updates_channel_id;
       if (playerUpdatesChannel) {
         const channel = await getChannel(playerUpdatesChannel);
-        if (channel && isText(channel)) {
+        if (channel && isText(channel) && channel.isSendable()) {
           const nowPlayingData = await runNowPlaying(this);
           const messageData = await getMessageData({
             session: this,

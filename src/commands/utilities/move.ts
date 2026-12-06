@@ -1,5 +1,6 @@
 import {
   Message,
+  SendableChannels,
   TextBasedChannel,
   TextChannel,
   ContextMenuCommandInteraction,
@@ -38,7 +39,7 @@ import { CONFIRMATION_DEFAULT_TIMEOUT } from 'src/constants';
 
 interface IntermediateResult {
   msgs: Message[],
-  toChannel: TextBasedChannel,
+  toChannel: SendableChannels,
   fromChannel: TextBasedChannel,
 }
 
@@ -65,7 +66,7 @@ commandBuilder.addStringOption(option => {
     .setRequired(false);
 });
 
-async function moveMessage(channel: TextBasedChannel | TextChannel, msg: Message, replyTo?: Message): Promise<Message> {
+async function moveMessage(channel: SendableChannels | TextChannel, msg: Message, replyTo?: Message): Promise<Message> {
   await channel.sendTyping();
   const newMessageEmbed = new EmbedBuilder({
     author: {
@@ -102,7 +103,7 @@ const beforeConfirm: CommandBeforeConfirmMethod<IntermediateResult> = async inte
   }
 
   const toChannel = await interaction.guild!.channels.fetch(channelId);
-  if (!toChannel || !isText(toChannel)) {
+  if (!toChannel || !isText(toChannel) || !toChannel.isSendable()) {
     interaction.editReply(`Could not resolve toChannel: <#${channelId}>`);
     return null;
   }
@@ -197,7 +198,7 @@ async function handleContextMenu(interaction: ContextMenuCommandInteraction): Pr
   await interaction.deferReply({ ephemeral: true });
 
   const ogChannelId = interaction.channelId;
-  const ogMessageId = interaction.options.getMessage('message')?.id;
+  const ogMessageId = interaction.isMessageContextMenuCommand() ? interaction.targetMessage.id : undefined;
   const ogChannel = ogChannelId && await getChannel(ogChannelId);
   const ogMessage = ogMessageId && ogChannel && isText(ogChannel) && await ogChannel.messages.fetch(ogMessageId);
 
@@ -266,7 +267,7 @@ async function handleContextMenu(interaction: ContextMenuCommandInteraction): Pr
       const toChannelId = selectInteraction.values[0];
       const toChannel = await getChannel(toChannelId);
 
-      if (!toChannel || !isText(toChannel)) throw new Error(`Could not fetch channel from ID: ${toChannelId}`);
+      if (!toChannel || !isText(toChannel) || !toChannel.isSendable()) throw new Error(`Could not fetch channel from ID: ${toChannelId}`);
 
       await moveMessage(toChannel, ogMessage);
       return interaction.editReply('1 message moved.');
