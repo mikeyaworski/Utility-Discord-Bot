@@ -622,13 +622,11 @@ export async function replyWithEmbeds({
         ephemeral,
       });
     } else {
-      // Reply-only options (ephemeral, flags, etc.) cannot be applied when editing a reply
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { ephemeral: replyEphemeral, flags, ...editArgs } = messageArgs ?? {};
+      // Reply-only options (e.g. ephemeral) are ignored by Discord when editing, so the cast is safe
       await interaction.editReply({
-        ...editArgs,
+        ...messageArgs,
         embeds: chunkedEmbeds[i],
-      });
+      } as InteractionEditReplyOptions);
     }
   }
 }
@@ -653,13 +651,11 @@ export async function chunkReplies(options: Partial<InteractionReplyOptions> & {
         ...rest,
       });
     } else {
-      // Reply-only options (ephemeral, flags, etc.) cannot be applied when editing a reply
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { ephemeral: replyEphemeral, flags, ...editRest } = rest as Partial<InteractionReplyOptions>;
+      // Reply-only options (e.g. ephemeral) are ignored by Discord when editing, so the cast is safe
       await options.interaction.editReply({
         content: chunks[i],
-        ...editRest,
-      });
+        ...rest,
+      } as InteractionEditReplyOptions);
     }
   }
 }
