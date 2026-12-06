@@ -51,7 +51,6 @@ const MovieListsJunctionDefinition: ModelDefinition = sequelize => {
 
 export function associate(): void {
   // We can make this a "super many-to-many association" by assocating Movies/MovieLists to MovieListsJunction directly as well
-  // eslint-disable-next-line max-len
   // https://sequelize.org/docs/v6/advanced-association-concepts/advanced-many-to-many/#through-tables-versus-normal-tables-and-the-super-many-to-many-association
   MovieLists.belongsToMany(Movies, {
     through: MovieListsJunction,

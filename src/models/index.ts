@@ -36,7 +36,7 @@ fs
     return 0;
   })
   .map(file => {
-    // eslint-disable-next-line global-require, import/no-dynamic-require, @typescript-eslint/no-var-requires
+    // eslint-disable-next-line import/no-dynamic-require, @typescript-eslint/no-var-requires
     return require(path.join(__dirname, file));
   })
   .map(modelExports => {

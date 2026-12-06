@@ -22,7 +22,6 @@ const openai = apiKey ? new OpenAI({ apiKey }) : null;
 
 const conversationTimeLimit = process.env.CHATGPT_CONVERSATION_TIME_LIMIT;
 const conversations = conversationTimeLimit ? new NodeCache({
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   stdTTL: Number(conversationTimeLimit),
   checkperiod: 600,
 }) : null;
