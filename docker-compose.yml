@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     container_name: utility-discord-bot
     tty: true
-    command: npm run dev
+    command: pnpm dev
     volumes:
       - .:/code/
       - /code/node_modules
@@ -32,7 +32,7 @@ services:
   #     PORT: 8080
   #   restart: always
   #   container_name: utility-discord-bot-website
-  #   command: npm run dev
+  #   command: pnpm dev
   #   volumes:
   #     - ../Utility-Discord-Bot-Website:/code/
   #     - /code/node_modules

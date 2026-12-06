@@ -1,0 +1,24 @@
+saveExact: true
+# Only install package versions that have been published for at least 14 days
+minimumReleaseAge: 20160
+# Security fixes released within the last 14 days, allowed early
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
+  - engine.io@6.6.13
+  - minimatch@11.0.10
+  - socket.io-adapter@2.5.9
+
+allowBuilds:
+  "@discordjs/opus": true
+  es5-ext: false
+  fsevents: true
+  protobufjs: false
+  sodium: true
+  youtube-dl-exec: true
+
+overrides:
+  uuid: ^11.1.1
+  nodemon>minimatch: ^11.0.10
+  # sodium lists an ancient node-gyp (Python 2 era) only as a devDependency, but it ends up in
+  # the lockfile anyway and breaks sodium's native build. Drop it so the bundled node-gyp is used.
+  sodium>node-gyp: "-"

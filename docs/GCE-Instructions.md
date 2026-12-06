@@ -44,7 +44,8 @@ Note: These instructions were written before Docker images were created for this
     ```
 1. 
     ```
-    npm ci
+    corepack enable
+    pnpm install --frozen-lockfile
     ```
 
 1. Create a `.env` file with all of the environment variables filled in. This means your secrets are written to the instance's disk. If this is a security concern for you, then there are alternative ways to define secrets, but are more effort.
@@ -85,7 +86,7 @@ If there are dependency changes, then you will need to stop the app, update the 
 
 ```
 npm run stop:nohup
-npm ci
+pnpm install --frozen-lockfile
 npm run start:nohup
 ```
 
