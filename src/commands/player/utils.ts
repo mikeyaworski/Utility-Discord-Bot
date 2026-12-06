@@ -367,9 +367,8 @@ export async function replyWithSessionButtons({
       });
     } else if (!interaction) {
       // This is a channel message
-      // Note: We only have this optional chaining since theTS compiler complains that this
+      // Note: We only have this optional chaining since the TS compiler complains that this
       // may be undefined, but we know that it is defined since interaction is undefined.
-      // isSendable() excludes channel types the bot cannot send to (e.g. partial group DMs).
       message = channel?.isSendable() ? await channel.send({
         embeds,
         components,
